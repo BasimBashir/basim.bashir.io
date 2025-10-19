@@ -8,151 +8,508 @@
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
 
-        body {
-        font-family: 'Calibri', 'Arial', sans-serif;
-        line-height: 1.5;
-        color: #333;
-        background: white;
-        font-size: 11pt;
-        transition: background 0.3s, color 0.3s;
+        :root {
+            /* Light theme colors */
+            --bg-primary: #ffffff;
+            --bg-secondary: #f8f9fa;
+            --bg-tertiary: #e8f0fe;
+            --bg-accent: #fafbfc;
+            
+            --text-primary: #333333;
+            --text-secondary: #555555;
+            --text-tertiary: #666666;
+            --text-muted: #888888;
+            
+            --color-primary: #2c5aa0;
+            --color-primary-dark: #1a3d6d;
+            --color-accent: #4a7dc7;
+            
+            --border-primary: #2c5aa0;
+            --border-secondary: #e0e0e0;
+            
+            --shadow-light: rgba(0, 0, 0, 0.05);
+            --shadow-medium: rgba(0, 0, 0, 0.1);
+            
+            --transition-speed: 0.3s;
         }
-
-
-        .container {
-        max-width: 850px;
-        margin: 0 auto;
-        padding: 30px 40px;
-        background: white;
-        transition: background 0.3s;
-        }
-
-
-        header {
-        border-bottom: 2px solid #2c5aa0;
-        padding-bottom: 15px;
-        margin-bottom: 20px;
-        text-align: center;
-        }
-
-
-        h1 {
-        font-size: 26pt;
-        color: #1a3d6d;
-        font-weight: 700;
-        margin-bottom: 5px;
-        }
-
-
-        .contact-info {
-        display: flex;
-        flex-wrap: wrap;
-        justify-content: center;
-        gap: 15px;
-        font-size: 10.5pt;
-        color: #555;
-        }
-
-
-        .contact-info span { display: flex; align-items: center; gap: 5px; }
-
-
-        .contact-info a {
-        color: #2c5aa0;
-        text-decoration: none;
-        transition: color 0.3s;
-        }
-
-
-        .contact-info a:hover { text-decoration: underline; }
-
-
-        .summary {
-        background: #f8f9fa;
-        padding: 15px;
-        border-left: 4px solid #2c5aa0;
-        margin-bottom: 25px;
-        }
-
-
-        h2 {
-        font-size: 14pt;
-        color: #1a3d6d;
-        border-bottom: 1.5px solid #2c5aa0;
-        padding-bottom: 5px;
-        margin-top: 25px;
-        margin-bottom: 15px;
-        font-weight: 700;
-        text-transform: uppercase;
-        }
-        .experience-item, .project, .education-item { margin-bottom: 25px; }
-
-
-        .job-header { display: flex; justify-content: space-between; align-items: baseline; }
-        .job-title { font-size: 12pt; font-weight: 700; color: #2c5aa0; }
-        .company-name { font-size: 11pt; font-weight: 600; color: #444; }
-        .job-meta { font-size: 10pt; color: #666; font-style: italic; margin-bottom: 10px; }
-        .achievements { list-style: none; padding-left: 0; }
-        .achievements li { position: relative; padding-left: 20px; margin-bottom: 8px; }
-        .achievements li:before { content: "▸"; position: absolute; left: 0; color: #2c5aa0; font-weight: bold; }
-
-
-        .project { background: #fafbfc; padding: 15px; border-radius: 5px; }
-        .project-title { font-size: 11.5pt; font-weight: 700; color: #2c5aa0; margin-bottom: 5px; }
-        .project-tech { font-size: 9.5pt; color: #666; margin-bottom: 8px; font-style: italic; }
-        .detail-section { margin-bottom: 8px; }
-        .detail-label { font-weight: 600; color: #444; }
-
-
-        .skills-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px; }
-        .skill-category { background: #f8f9fa; padding: 12px; border-radius: 5px; }
-        .skill-title { font-weight: 700; color: #2c5aa0; margin-bottom: 5px; }
-        .skill-items { font-size: 10pt; color: #555; }
-
-
-        .education-item .degree { font-weight: 700; color: #2c5aa0; }
-        .education-item .institution { color: #555; }
-        .edu-meta { font-size: 10pt; color: #666; font-style: italic; }
-
-
-        .metrics { display: flex; gap: 20px; flex-wrap: wrap; }
-        .metric { background: #e8f0fe; padding: 8px 15px; border-radius: 5px; font-size: 10pt; }
-        .metric-value { font-weight: 700; color: #2c5aa0; }
-
-
-        @media (max-width: 768px) {
-        .container { padding: 20px; }
-        h1 { font-size: 22pt; }
-        .contact-info { flex-direction: column; gap: 8px; }
-        .contact-info span { justify-content: center; }
-        .skills-grid { grid-template-columns: 1fr; }
-        }
-
 
         @media (prefers-color-scheme: dark) {
-        body { background-color: #121212; color: #e0e0e0; }
-        .container { background: #1e1e1e; }
-        h1, h2, .job-title, .skill-title, .metric-value { color: #90caf9; }
-        .contact-info a { color: #82b1ff !important; }
-        .summary, .skill-category, .project { background: #2a2a2a; border-left-color: #90caf9; }
-        .metric { background: #263238; }
+            :root {
+                /* Dark theme colors */
+                --bg-primary: #0d1117;
+                --bg-secondary: #161b22;
+                --bg-tertiary: #1c2128;
+                --bg-accent: #21262d;
+                
+                --text-primary: #e6edf3;
+                --text-secondary: #8b949e;
+                --text-tertiary: #7d8590;
+                --text-muted: #6e7681;
+                
+                --color-primary: #58a6ff;
+                --color-primary-dark: #79c0ff;
+                --color-accent: #1f6feb;
+                
+                --border-primary: #58a6ff;
+                --border-secondary: #30363d;
+                
+                --shadow-light: rgba(0, 0, 0, 0.3);
+                --shadow-medium: rgba(0, 0, 0, 0.5);
+            }
+        }
+
+        /* Allow manual theme switching */
+        [data-theme="dark"] {
+            --bg-primary: #0d1117;
+            --bg-secondary: #161b22;
+            --bg-tertiary: #1c2128;
+            --bg-accent: #21262d;
+            
+            --text-primary: #e6edf3;
+            --text-secondary: #8b949e;
+            --text-tertiary: #7d8590;
+            --text-muted: #6e7681;
+            
+            --color-primary: #58a6ff;
+            --color-primary-dark: #79c0ff;
+            --color-accent: #1f6feb;
+            
+            --border-primary: #58a6ff;
+            --border-secondary: #30363d;
+            
+            --shadow-light: rgba(0, 0, 0, 0.3);
+            --shadow-medium: rgba(0, 0, 0, 0.5);
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Calibri', 'Arial', sans-serif;
+            line-height: 1.6;
+            color: var(--text-primary);
+            background: var(--bg-primary);
+            font-size: 11pt;
+            transition: background var(--transition-speed), color var(--transition-speed);
+        }
+
+        .container {
+            max-width: 850px;
+            margin: 0 auto;
+            padding: 30px 40px;
+            background: var(--bg-primary);
+            transition: background var(--transition-speed);
+            box-shadow: 0 0 20px var(--shadow-light);
+        }
+
+        header {
+            border-bottom: 2px solid var(--border-primary);
+            padding-bottom: 15px;
+            margin-bottom: 20px;
+            text-align: center;
+            background: var(--bg-secondary);
+            padding: 20px;
+            border-radius: 8px 8px 0 0;
+            margin: -30px -40px 20px -40px;
+        }
+
+        h1 {
+            font-size: 26pt;
+            color: var(--color-primary-dark);
+            font-weight: 700;
+            margin-bottom: 10px;
+            letter-spacing: 0.5px;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+            font-size: 10.5pt;
+            color: var(--text-secondary);
+        }
+
+        .contact-info span { 
+            display: flex; 
+            align-items: center; 
+            gap: 5px;
+            transition: transform var(--transition-speed);
+        }
+
+        .contact-info span:hover {
+            transform: translateY(-2px);
+        }
+
+        .contact-info a {
+            color: var(--color-primary);
+            text-decoration: none;
+            transition: color var(--transition-speed), text-shadow var(--transition-speed);
+        }
+
+        .contact-info a:hover { 
+            text-decoration: underline;
+            text-shadow: 0 0 8px var(--color-primary);
+        }
+
+        .contact-info i {
+            color: var(--color-primary);
+        }
+
+        .summary {
+            background: var(--bg-secondary);
+            padding: 20px;
+            border-left: 4px solid var(--color-primary);
+            margin-bottom: 25px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px var(--shadow-light);
+            transition: all var(--transition-speed);
+        }
+
+        .summary:hover {
+            box-shadow: 0 4px 12px var(--shadow-medium);
+            transform: translateX(2px);
+        }
+
+        h2 {
+            font-size: 14pt;
+            color: var(--color-primary-dark);
+            border-bottom: 2px solid var(--border-primary);
+            padding-bottom: 8px;
+            margin-top: 30px;
+            margin-bottom: 20px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            position: relative;
+        }
+
+        h2:after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 60px;
+            height: 2px;
+            background: var(--color-accent);
+        }
+
+        .experience-item, .education-item { 
+            margin-bottom: 30px;
+            padding: 20px;
+            background: var(--bg-secondary);
+            border-radius: 8px;
+            box-shadow: 0 2px 6px var(--shadow-light);
+            transition: all var(--transition-speed);
+        }
+
+        .experience-item:hover, .education-item:hover {
+            box-shadow: 0 4px 12px var(--shadow-medium);
+            transform: translateY(-2px);
+        }
+
+        .job-header { 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: baseline;
+            margin-bottom: 10px;
+        }
+
+        .job-title { 
+            font-size: 12pt; 
+            font-weight: 700; 
+            color: var(--color-primary);
+            margin-bottom: 5px;
+        }
+
+        .company-name { 
+            font-size: 11pt; 
+            font-weight: 600; 
+            color: var(--text-secondary);
+        }
+
+        .job-meta { 
+            font-size: 10pt; 
+            color: var(--text-tertiary); 
+            font-style: italic; 
+            margin-bottom: 15px;
+            padding: 5px 10px;
+            background: var(--bg-tertiary);
+            border-radius: 4px;
+            display: inline-block;
+        }
+
+        .achievements { 
+            list-style: none; 
+            padding-left: 0;
+        }
+
+        .achievements li { 
+            position: relative; 
+            padding-left: 25px; 
+            margin-bottom: 12px;
+            color: var(--text-primary);
+            line-height: 1.7;
+        }
+
+        .achievements li:before { 
+            content: "▸"; 
+            position: absolute; 
+            left: 0; 
+            color: var(--color-primary); 
+            font-weight: bold;
+            font-size: 14pt;
+        }
+
+        .project { 
+            background: var(--bg-accent); 
+            padding: 20px; 
+            border-radius: 8px;
+            margin-bottom: 20px;
+            border: 1px solid var(--border-secondary);
+            transition: all var(--transition-speed);
+        }
+
+        .project:hover {
+            box-shadow: 0 4px 12px var(--shadow-medium);
+            transform: translateY(-2px);
+            border-color: var(--color-primary);
+        }
+
+        .project-title { 
+            font-size: 11.5pt; 
+            font-weight: 700; 
+            color: var(--color-primary); 
+            margin-bottom: 8px;
+        }
+
+        .project-tech { 
+            font-size: 9.5pt; 
+            color: var(--text-tertiary); 
+            margin-bottom: 12px; 
+            font-style: italic;
+            padding: 4px 8px;
+            background: var(--bg-tertiary);
+            border-radius: 4px;
+            display: inline-block;
+        }
+
+        .detail-section { 
+            margin-bottom: 10px;
+            color: var(--text-primary);
+            line-height: 1.6;
+        }
+
+        .detail-label { 
+            font-weight: 600; 
+            color: var(--color-primary-dark);
+            display: inline-block;
+            min-width: 80px;
+        }
+
+        .skills-grid { 
+            display: grid; 
+            grid-template-columns: repeat(2, 1fr); 
+            gap: 15px;
+        }
+
+        .skill-category { 
+            background: var(--bg-secondary); 
+            padding: 15px; 
+            border-radius: 8px;
+            border: 1px solid var(--border-secondary);
+            transition: all var(--transition-speed);
+        }
+
+        .skill-category:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px var(--shadow-medium);
+            border-color: var(--color-primary);
+        }
+
+        .skill-title { 
+            font-weight: 700; 
+            color: var(--color-primary); 
+            margin-bottom: 8px;
+            font-size: 11pt;
+        }
+
+        .skill-items { 
+            font-size: 10pt; 
+            color: var(--text-secondary);
+            line-height: 1.5;
+        }
+
+        .education-item .degree { 
+            font-weight: 700; 
+            color: var(--color-primary);
+            margin-bottom: 5px;
+        }
+
+        .education-item .institution { 
+            color: var(--text-secondary);
+            margin-bottom: 5px;
+        }
+
+        .edu-meta { 
+            font-size: 10pt; 
+            color: var(--text-tertiary); 
+            font-style: italic;
+            padding: 4px 8px;
+            background: var(--bg-tertiary);
+            border-radius: 4px;
+            display: inline-block;
+        }
+
+        .metrics { 
+            display: flex; 
+            gap: 15px; 
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+
+        .metric { 
+            background: var(--bg-tertiary); 
+            padding: 12px 18px; 
+            border-radius: 8px; 
+            font-size: 10pt;
+            border: 1px solid var(--border-secondary);
+            transition: all var(--transition-speed);
+        }
+
+        .metric:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 4px 8px var(--shadow-medium);
+            border-color: var(--color-primary);
+        }
+
+        .metric-value { 
+            font-weight: 700; 
+            color: var(--color-primary);
+            font-size: 11pt;
+        }
+
+        /* Theme toggle button (optional) */
+        .theme-toggle {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: var(--bg-secondary);
+            border: 2px solid var(--color-primary);
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all var(--transition-speed);
+            z-index: 1000;
+        }
+
+        .theme-toggle:hover {
+            transform: rotate(180deg);
+            box-shadow: 0 0 20px var(--color-primary);
+        }
+
+        .theme-toggle i {
+            color: var(--color-primary);
+            font-size: 20px;
+        }
+
+        /* Smooth scrolling */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Custom scrollbar for dark mode */
+        @media (prefers-color-scheme: dark) {
+            ::-webkit-scrollbar {
+                width: 12px;
+            }
+            
+            ::-webkit-scrollbar-track {
+                background: var(--bg-secondary);
+            }
+            
+            ::-webkit-scrollbar-thumb {
+                background: var(--color-primary);
+                border-radius: 6px;
+            }
+            
+            ::-webkit-scrollbar-thumb:hover {
+                background: var(--color-accent);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .container { 
+                padding: 20px;
+                box-shadow: none;
+            }
+            
+            header {
+                margin: -20px -20px 20px -20px;
+                border-radius: 0;
+            }
+            
+            h1 { font-size: 22pt; }
+            
+            .contact-info { 
+                flex-direction: column; 
+                gap: 8px;
+            }
+            
+            .contact-info span { 
+                justify-content: center;
+            }
+            
+            .skills-grid { 
+                grid-template-columns: 1fr;
+            }
+            
+            .theme-toggle {
+                top: 10px;
+                right: 10px;
+                width: 40px;
+                height: 40px;
+            }
+        }
+
+        /* Print styles */
+        @media print {
+            .theme-toggle {
+                display: none;
+            }
+            
+            body {
+                background: white;
+                color: black;
+            }
+            
+            .container {
+                box-shadow: none;
+            }
         }
     </style>
 </head>
 <body>
+    <!-- Optional theme toggle button -->
+    <div class="theme-toggle" onclick="toggleTheme()" title="Toggle Dark/Light Mode">
+        <i class="fas fa-adjust"></i>
+    </div>
+
     <div class="container">
-        <header style="text-align: center; font-family: Arial, sans-serif;">
-            <h1 style="margin-bottom: 0;">BASIM BASHIR</h1>
-            <div class="contact-info" style="font-size: 0.95em; color: #333;">
-                <span>📞 <a href="tel:+923017144499" style="color: #2c5aa0; text-decoration: none;">(+92)3017144499</a></span> |
-                <span>✉️ <a href="mailto:basim.bashir0968@gmail.com" style="color: #2c5aa0; text-decoration: none;">basim.bashir0968@gmail.com</a></span> |
-                <span>📍 Lahore, Pakistan</span> |
+        <header>
+            <h1>BASIM BASHIR</h1>
+            <div class="contact-info">
+                <span><i class="fas fa-phone"></i> <a href="tel:+923017144499">(+92)3017144499</a></span>
+                <span><i class="fas fa-envelope"></i> <a href="mailto:basim.bashir0968@gmail.com">basim.bashir0968@gmail.com</a></span>
+                <span><i class="fas fa-map-marker-alt"></i> Lahore, Pakistan</span>
                 <span>
-                    <a href="https://www.linkedin.com/in/basim-bashir-035403214/" target="_blank" style="color: #2c5aa0; text-decoration: none;">
+                    <a href="https://www.linkedin.com/in/basim-bashir-035403214/" target="_blank">
                         <i class="fab fa-linkedin"></i> LinkedIn
                     </a>
-                </span> |
+                </span>
                 <span>
-                    <a href="https://github.com/basimbashir" target="_blank" style="color: #2c5aa0; text-decoration: none;">
+                    <a href="https://github.com/basimbashir" target="_blank">
                         <i class="fab fa-github"></i> GitHub
                     </a>
                 </span>
@@ -174,8 +531,7 @@
                     </div>
                 </div>
                 <div class="job-meta">
-                    <span>January 2024 - Present</span>
-                    <span>Remote</span>
+                    <span>January 2024 - Present | Remote</span>
                 </div>
                 <ul class="achievements">
                     <li>Architected enterprise-grade voice AI system integrating custom TTS/ASR models with autoregressive transformers, achieving 95% accuracy in customer intent recognition and reducing call center costs by 40%</li>
@@ -365,5 +721,55 @@
             </div>
         </section>
     </div>
+
+    <script>
+        // Optional theme toggle functionality
+        function toggleTheme() {
+            const body = document.body;
+            const currentTheme = body.getAttribute('data-theme');
+            
+            if (currentTheme === 'dark') {
+                body.removeAttribute('data-theme');
+                localStorage.setItem('theme', 'light');
+            } else {
+                body.setAttribute('data-theme', 'dark');
+                localStorage.setItem('theme', 'dark');
+            }
+        }
+
+        // Load saved theme preference
+        document.addEventListener('DOMContentLoaded', function() {
+            const savedTheme = localStorage.getItem('theme');
+            if (savedTheme === 'dark') {
+                document.body.setAttribute('data-theme', 'dark');
+            }
+        });
+
+        // Add smooth animations on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observe all sections for animation
+        document.addEventListener('DOMContentLoaded', function() {
+            const sections = document.querySelectorAll('.experience-item, .project, .education-item, .skill-category');
+            sections.forEach(section => {
+                section.style.opacity = '0';
+                section.style.transform = 'translateY(20px)';
+                section.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+                observer.observe(section);
+            });
+        });
+    </script>
 </body>
 </html>
