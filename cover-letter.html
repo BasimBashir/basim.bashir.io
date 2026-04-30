@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Basim Bashir — Cover Letter</title>
+<meta name="description" content="Cover letter — Basim Bashir, Applied AI Engineer." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600;8..60,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+/* ============================================================
+   Basim Bashir — Cover Letter
+   One-page document. Shares CV design system.
+   Placeholders shown in emerald pills for easy editing.
+   ============================================================ */
+
+:root {
+  --paper:  #FAFAF6;
+  --ink:    #0E1116;
+  --muted:  #5A5852;
+  --rule:   #D9D6CC;
+  --accent: #1A5D4E;
+  --tag-bg: rgba(26, 93, 78, 0.07);
+  --placeholder-bg: rgba(26, 93, 78, 0.12);
+}
+
+html[data-theme="dark"] {
+  --paper:  #0E1116;
+  --ink:    #F5F4EE;
+  --muted:  #A8A6A0;
+  --rule:   #2A2D33;
+  --accent: #5FCCA3;
+  --tag-bg: rgba(95, 204, 163, 0.10);
+  --placeholder-bg: rgba(95, 204, 163, 0.18);
+}
+
+* { box-sizing: border-box; }
+
+html {
+  background: #2A2D33;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+  text-size-adjust: 100%;
+}
+
+html[data-theme="dark"] { background: #050608; }
+
+body {
+  width: 210mm;
+  min-height: 297mm;
+  margin: 24px auto 60px;
+  padding: 12mm 16mm;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-size: 10pt;
+  line-height: 1.5;
+  font-weight: 400;
+  letter-spacing: 0;
+  font-feature-settings: "ss01", "cv11", "calt";
+  orphans: 3;
+  widows: 3;
+  box-shadow: 0 12px 60px rgba(0, 0, 0, 0.45);
+  transition: background 0.25s ease, color 0.25s ease;
+}
+
+@page {
+  size: A4;
+  margin: 8mm;
+  background: var(--paper);
+}
+
+@media print {
+  html { background: var(--paper) !important; }
+  body {
+    width: auto;
+    margin: 0;
+    padding: 8mm 14mm;
+    box-shadow: none;
+    font-size: 10pt;
+    background: var(--paper) !important;
+  }
+  [data-screen-only] { display: none !important; }
+  a { color: var(--ink); text-decoration: none; }
+  p { break-inside: avoid; page-break-inside: avoid; }
+}
+
+.toolbar {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  z-index: 10;
+  display: flex;
+  gap: 8px;
+}
+.toolbar button {
+  background: var(--paper);
+  color: var(--ink);
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  padding: 8px 14px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.toolbar button:hover {
+  background: var(--accent);
+  color: var(--paper);
+  border-color: var(--accent);
+}
+
+/* ----- masthead (compact compared to CV) ----- */
+.masthead {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 11pt;
+  padding-bottom: 7pt;
+  border-bottom: 0.6pt solid var(--rule);
+  position: relative;
+  gap: 16pt;
+}
+.masthead::after {
+  content: "";
+  display: block;
+  width: 30pt;
+  height: 1.2pt;
+  background: var(--accent);
+  position: absolute;
+  bottom: -0.6pt;
+  left: 0;
+}
+
+.masthead-left { flex: 1; }
+
+.name {
+  font-family: 'Source Serif 4', Georgia, serif;
+  font-weight: 600;
+  font-size: 22pt;
+  line-height: 1;
+  letter-spacing: -0.015em;
+  margin: 0 0 4pt 0;
+  color: var(--ink);
+  font-variation-settings: "opsz" 60;
+}
+
+.title-line {
+  font-family: 'Inter', sans-serif;
+  font-size: 8.4pt;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--accent);
+  font-weight: 700;
+  margin: 0;
+  padding: 2.6pt 9pt 2.2pt;
+  background: var(--tag-bg);
+  border-radius: 999px;
+  display: inline-block;
+}
+
+.contact-block {
+  font-family: 'Inter', sans-serif;
+  font-size: 8.4pt;
+  color: var(--muted);
+  text-align: right;
+  line-height: 1.5;
+}
+.contact-block a {
+  color: inherit;
+  text-decoration: none;
+}
+.contact-block a:hover { color: var(--accent); }
+
+/* ----- letter heading (date + recipient) ----- */
+.letter-heading {
+  margin-bottom: 9pt;
+}
+.letter-date {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 8.4pt;
+  color: var(--muted);
+  letter-spacing: 0.04em;
+  margin: 0 0 7pt 0;
+}
+.recipient {
+  font-size: 9.6pt;
+  line-height: 1.4;
+  color: var(--ink);
+  margin: 0;
+}
+.recipient .recipient-line { display: block; }
+
+/* ----- body ----- */
+.salutation {
+  font-family: 'Source Serif 4', Georgia, serif;
+  font-size: 11pt;
+  font-weight: 500;
+  margin: 0 0 8pt 0;
+  color: var(--ink);
+  letter-spacing: -0.005em;
+}
+
+.letter-body p {
+  margin: 0 0 6.5pt 0;
+  text-align: left;
+}
+.letter-body p:last-of-type { margin-bottom: 0; }
+
+.letter-body strong { font-weight: 700; color: var(--ink); }
+.letter-body em { font-style: italic; }
+
+/* ----- placeholder (find-and-replace targets) ----- */
+.placeholder {
+  display: inline-block;
+  padding: 0.5pt 5pt;
+  background: var(--placeholder-bg);
+  color: var(--accent);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 8.6pt;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  border-radius: 3pt;
+  white-space: nowrap;
+  line-height: 1.3;
+  vertical-align: baseline;
+}
+
+/* ----- sign-off ----- */
+.signoff {
+  margin-top: 10pt;
+}
+.signoff p {
+  margin: 0 0 2pt 0;
+  font-size: 10pt;
+}
+.signoff .name-signature {
+  font-family: 'Source Serif 4', Georgia, serif;
+  font-weight: 600;
+  font-size: 11.5pt;
+  margin-top: 3pt;
+  letter-spacing: -0.005em;
+  color: var(--ink);
+}
+
+/* ----- variants reference (screen + print, but tiny on print) ----- */
+.variants {
+  margin-top: 24pt;
+  padding-top: 12pt;
+  border-top: 0.4pt dashed var(--rule);
+}
+.variants-label {
+  font-family: 'Inter', sans-serif;
+  font-size: 7.6pt;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin: 0 0 6pt 0;
+}
+.variants-note {
+  font-size: 8.4pt;
+  color: var(--muted);
+  font-style: italic;
+  margin: 0 0 7pt 0;
+  line-height: 1.5;
+}
+.variant {
+  margin-bottom: 6pt;
+  padding-left: 10pt;
+  border-left: 1.4pt solid var(--accent);
+  font-size: 8.6pt;
+  line-height: 1.5;
+}
+.variant-tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 7.6pt;
+  color: var(--accent);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  display: block;
+  margin-bottom: 1.5pt;
+}
+.variant p { margin: 0; color: var(--muted); }
+
+/* ----- responsive ----- */
+@media (max-width: 220mm) {
+  body {
+    width: 100%;
+    margin: 0;
+    padding: 24px 18px;
+    box-shadow: none;
+    min-height: auto;
+  }
+  .masthead {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8pt;
+  }
+  .contact-block { text-align: left; }
+}
+</style>
+</head>
+<body>
+
+<div class="toolbar" data-screen-only>
+  <button id="themeBtn" type="button">Light / Dark</button>
+</div>
+
+<header class="masthead">
+  <div class="masthead-left">
+    <h1 class="name">Basim Bashir</h1>
+    <span class="title-line">Applied AI Engineer</span>
+  </div>
+  <div class="contact-block">
+    <a href="mailto:basim.bashir0968@gmail.com">basim.bashir0968@gmail.com</a><br />
+    <a href="tel:+923017144499">+92 301 7144 499</a><br />
+    <a href="https://github.com/BasimBashir">github.com/BasimBashir</span></a><br />
+    <a href="https://www.linkedin.com/in/basim-bashir-ai/">linkedin.com/in/basim-bashir-ai</a>
+  </div>
+</header>
+
+<section class="letter-heading">
+  <p class="letter-date"><span class="placeholder">[DATE]</span></p>
+  <p class="recipient">
+    <span class="recipient-line"><span class="placeholder">[HIRING MANAGER NAME]</span></span>
+    <span class="recipient-line"><span class="placeholder">[COMPANY NAME]</span></span>
+    <span class="recipient-line"><span class="placeholder">[COMPANY ADDRESS — optional]</span></span>
+  </p>
+</section>
+
+<p class="salutation">Dear <span class="placeholder">[HIRING MANAGER / HIRING TEAM]</span>,</p>
+
+<section class="letter-body">
+
+<p>I'm writing to apply for the <span class="placeholder">[ROLE TITLE]</span> position at <span class="placeholder">[COMPANY]</span>. After reading the job description, I believe my five-plus years of shipping production AI systems &mdash; across generative AI, computer vision, multi-agent architectures, and real-time speech &mdash; line up directly with what your team is building, particularly <span class="placeholder">[ONE-LINE REFERENCE TO A SPECIFIC PROJECT, MISSION, OR PRODUCT FROM THE JD]</span>.</p>
+
+<p>At <strong>OuterAspect IP Ltd</strong> I currently serve as Applied AI Engineer, where I architect end-to-end AI systems rather than tune individual models. The system I'm proudest of is <strong>Iron Fleet</strong>, a 14-agent legal AI platform we shipped to production: I designed an &ldquo;Agent Skills&rdquo; progressive-loading pattern that <strong>reduced LLM token consumption by ~97% per case</strong>, substantially improved local-model task accuracy versus baseline, and now passes <strong>2,500+ regression tests</strong> under a strict per-case cost ceiling. Alongside it I've built a real-time conversational AI platform delivering <strong>sub-300&nbsp;ms turn-around latency</strong> with low-latency barge-in detection, an autonomous voice-cloning agent that achieved <strong>30% TTS and 40% API speedups</strong>, and a multimodal extraction pipeline holding <strong>90% accuracy</strong> across heterogeneous PDFs.</p>
+
+<p>The work most directly relevant to your team: I designed <strong>cognee_RAG</strong>, a hybrid retrieval system blending vector, graph, and BM25 over a 5,000+ document legal corpus with confidence-scored entity extraction, exposed via an MCP server with stdio + HTTP transports. In parallel, my <strong>Iron Fleet</strong> platform combines PostgreSQL + pgvector for vectors with Neo4j for citation graphs, runs red/blue adversarial simulation to validate strategies before they reach a courtroom, and includes a meta-agent prototype using a temporal knowledge graph and a novel <em>Justified Variance</em> pattern that reduced adversarial false-positives from 42% to 17%. I instrumented seven production incidents in three days and shipped fixes &mdash; that operational maturity is what convinces me I can run this kind of system at your scale.</p>
+
+<p>What I think I bring to <span class="placeholder">[COMPANY]</span> that's hard to hire for is the combination of: research-comfort with novel architectures, a contractor's habit of owning systems end-to-end (I currently maintain 5+ production CV systems for a UK agriculture/security client with a queued pipeline of further contracts), and an obsession with shipping rather than over-engineering &mdash; every metric on my CV is a system that runs in production, not a benchmark.</p>
+
+<p>I'd welcome the chance to talk about <span class="placeholder">[SPECIFIC TEAM, PROBLEM, OR PRODUCT AREA]</span>. Thank you for reading.</p>
+
+</section>
+
+<section class="signoff">
+  <p>Sincerely,</p>
+  <p class="name-signature">Basim Bashir</p>
+</section>
+
+<section class="variants" data-screen-only>
+  <p class="variants-label">— Swap-in evidence paragraphs (replace paragraph 3 above) —</p>
+  <p class="variants-note">The third paragraph above is the default (Multi-Agent / RAG / Agents-platform). Pick a different one if the role emphasizes a different slice. Reference only — does not appear in the printed PDF.</p>
+
+  <div class="variant">
+    <span class="variant-tag">A · GenAI / LLMs / Diffusion</span>
+    <p>Most directly relevant to your work: I built and operate the <strong>Generative Ad-Creative Engine</strong> at OuterAspect &mdash; an SDXL/Flux pipeline served behind a FastAPI orchestration layer with custom-trained LoRAs (Kohya) for product-specific generation, plus a Gradio dataset-curation tool that performs YOLO-aware cropping, perceptual deduplication, and face-centred resizing. The pipeline delivers professional-grade product photography and marketing visuals at production scale, and the curation tool improved training-data efficiency by 25%.</p>
+  </div>
+
+  <div class="variant">
+    <span class="variant-tag">B · Computer Vision / Industrial AI</span>
+    <p>Outside my full-time role I run a contractor practice for a UK agriculture and security client. I've shipped an <strong>egg-counting system</strong> (YOLOv5 + tracker + ROI counting, FastAPI + RTSP + Dockerized GPU), a <strong>chicken-wings counting system</strong> for high-speed conveyors (YOLOv8s + a custom IoU-aware Hungarian tracker handling overlapping objects at 30&nbsp;fps), and a <strong>covert-camera detection system</strong> that I iterated from a heuristic ensemble at 95% recall / 80% precision into a deep-learning v2 (YOLOv26 with tiled inference, super-resolution, global NMS, 77% AP50). A pipeline of further contracts is queued: slaughter-quality, behavioural analytics, mishandling, intruder-alert, worker-fall.</p>
+  </div>
+
+  <div class="variant">
+    <span class="variant-tag">C · Multi-Agent / RAG / Agents-platform <strong style="color:var(--accent)">(default — used in body above)</strong></span>
+    <p>The work I'm proudest of is <strong>Iron Fleet</strong>, a 14-agent legal-AI platform with hybrid memory (PostgreSQL + pgvector for vectors, Neo4j for citation graphs), red/blue adversarial simulation to validate strategies before court, and a novel Agent Skills pattern that reduced token spend by ~97%. Alongside it I designed <strong>cognee_RAG</strong>, a hybrid retrieval system blending vector, graph, and BM25 over a 5,000+ document legal corpus with confidence-scored entity extraction, exposed via an MCP server with stdio + HTTP transports.</p>
+  </div>
+
+  <div class="variant">
+    <span class="variant-tag">D · Research-leaning / Applied-research</span>
+    <p>I keep one foot in research: my <strong>Meta-Agent Epistemic Memory</strong> prototype uses a temporal knowledge graph and a novel <em>Justified Variance</em> pattern that requires meta-agents to articulate a meaningful delta from prior failures or pivot direction &mdash; it reduced adversarial false-positives from 42% to 17% and now sits at 63% pass-rate on a 30-scenario synthetic benchmark. The validator + critic stack prevents citation hallucination, runs against a 12-case adversarial test suite, and totals around 7,300 lines of Python across 92 files. I built it scoped to 8&ndash;12 hours of focused work to validate the architecture before committing larger resources.</p>
+  </div>
+</section>
+
+<script>
+(function () {
+  const KEY = 'bb-cv-theme';
+  const root = document.documentElement;
+  const stored = localStorage.getItem(KEY);
+  if (stored === 'dark') root.setAttribute('data-theme', 'dark');
+
+  const btn = document.getElementById('themeBtn');
+  if (btn) {
+    btn.addEventListener('click', function () {
+      const cur = root.getAttribute('data-theme');
+      const next = cur === 'dark' ? null : 'dark';
+      if (next) root.setAttribute('data-theme', next);
+      else root.removeAttribute('data-theme');
+      localStorage.setItem(KEY, next || 'light');
+    });
+  }
+})();
+</script>
+
+</body>
+</html>

@@ -1,775 +1,683 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Basim Bashir - Senior AI Engineer</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-    <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; }
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Basim Bashir — Applied AI Engineer</title>
+<meta name="description" content="Basim Bashir — Applied AI Engineer. Production AI systems across Generative AI, Computer Vision, NLP, multi-agent architectures, and real-time speech." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600;8..60,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+/* ============================================================
+   Basim Bashir — CV
+   Editorial-minimal hybrid. Single column. ATS-clean semantics.
+   Print-first sizing in pt; screen mirrors A4 paper exactly.
+   ============================================================ */
 
-        :root {
-            /* Light theme colors */
-            --bg-primary: #ffffff;
-            --bg-secondary: #f8f9fa;
-            --bg-tertiary: #e8f0fe;
-            --bg-accent: #fafbfc;
-            
-            --text-primary: #333333;
-            --text-secondary: #555555;
-            --text-tertiary: #666666;
-            --text-muted: #888888;
-            
-            --color-primary: #2c5aa0;
-            --color-primary-dark: #1a3d6d;
-            --color-accent: #4a7dc7;
-            
-            --border-primary: #2c5aa0;
-            --border-secondary: #e0e0e0;
-            
-            --shadow-light: rgba(0, 0, 0, 0.05);
-            --shadow-medium: rgba(0, 0, 0, 0.1);
-            
-            --transition-speed: 0.3s;
-        }
+:root {
+  --paper:  #FAFAF6;
+  --ink:    #0E1116;
+  --muted:  #5A5852;
+  --rule:   #D9D6CC;
+  --accent: #1A5D4E;
+  --tag-bg: rgba(26, 93, 78, 0.07);
+}
 
-        @media (prefers-color-scheme: dark) {
-            :root {
-                /* Dark theme colors */
-                --bg-primary: #0d1117;
-                --bg-secondary: #161b22;
-                --bg-tertiary: #1c2128;
-                --bg-accent: #21262d;
-                
-                --text-primary: #e6edf3;
-                --text-secondary: #8b949e;
-                --text-tertiary: #7d8590;
-                --text-muted: #6e7681;
-                
-                --color-primary: #58a6ff;
-                --color-primary-dark: #79c0ff;
-                --color-accent: #1f6feb;
-                
-                --border-primary: #58a6ff;
-                --border-secondary: #30363d;
-                
-                --shadow-light: rgba(0, 0, 0, 0.3);
-                --shadow-medium: rgba(0, 0, 0, 0.5);
-            }
-        }
+html[data-theme="dark"] {
+  --paper:  #0E1116;
+  --ink:    #F5F4EE;
+  --muted:  #A8A6A0;
+  --rule:   #2A2D33;
+  --accent: #5FCCA3;
+  --tag-bg: rgba(95, 204, 163, 0.10);
+}
 
-        /* Allow manual theme switching */
-        [data-theme="dark"] {
-            --bg-primary: #0d1117;
-            --bg-secondary: #161b22;
-            --bg-tertiary: #1c2128;
-            --bg-accent: #21262d;
-            
-            --text-primary: #e6edf3;
-            --text-secondary: #8b949e;
-            --text-tertiary: #7d8590;
-            --text-muted: #6e7681;
-            
-            --color-primary: #58a6ff;
-            --color-primary-dark: #79c0ff;
-            --color-accent: #1f6feb;
-            
-            --border-primary: #58a6ff;
-            --border-secondary: #30363d;
-            
-            --shadow-light: rgba(0, 0, 0, 0.3);
-            --shadow-medium: rgba(0, 0, 0, 0.5);
-        }
+* { box-sizing: border-box; }
 
-        body {
-            font-family: 'Segoe UI', 'Calibri', 'Arial', sans-serif;
-            line-height: 1.6;
-            color: var(--text-primary);
-            background: var(--bg-primary);
-            font-size: 11pt;
-            transition: background var(--transition-speed), color var(--transition-speed);
-        }
+html {
+  background: #2A2D33;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+  text-size-adjust: 100%;
+}
 
-        .container {
-            max-width: 850px;
-            margin: 0 auto;
-            padding: 30px 40px;
-            background: var(--bg-primary);
-            transition: background var(--transition-speed);
-            box-shadow: 0 0 20px var(--shadow-light);
-        }
+html[data-theme="dark"] { background: #050608; }
 
-        header {
-            border-bottom: 2px solid var(--border-primary);
-            padding-bottom: 15px;
-            margin-bottom: 20px;
-            text-align: center;
-            background: var(--bg-secondary);
-            padding: 20px;
-            border-radius: 8px 8px 0 0;
-            margin: -30px -40px 20px -40px;
-        }
+body {
+  width: 210mm;
+  margin: 24px auto 60px;
+  padding: 16mm 18mm;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-size: 10.25pt;
+  line-height: 1.55;
+  font-weight: 400;
+  letter-spacing: 0;
+  font-feature-settings: "ss01", "cv11", "calt";
+  orphans: 3;
+  widows: 3;
+  box-shadow: 0 12px 60px rgba(0, 0, 0, 0.45);
+  transition: background 0.25s ease, color 0.25s ease;
+}
 
-        h1 {
-            font-size: 26pt;
-            color: var(--color-primary-dark);
-            font-weight: 700;
-            margin-bottom: 10px;
-            letter-spacing: 0.5px;
-        }
+@page {
+  size: A4;
+  margin: 8mm;
+  background: var(--paper);
+}
 
-        .contact-info {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 15px;
-            font-size: 10.5pt;
-            color: var(--text-secondary);
-        }
+@media print {
+  html {
+    background: var(--paper) !important;
+  }
+  body {
+    width: auto;
+    margin: 0;
+    padding: 10mm 12mm;
+    box-shadow: none;
+    font-size: 10.25pt;
+    background: var(--paper) !important;
+    orphans: 3;
+    widows: 3;
+  }
+  [data-screen-only] { display: none !important; }
+  a { color: var(--ink); text-decoration: none; }
 
-        .contact-info span { 
-            display: flex; 
-            align-items: center; 
-            gap: 5px;
-            transition: transform var(--transition-speed);
-        }
+  /* Granular break rules: short atomic blocks stay together;
+     long ones flow naturally so we don't waste page bottoms. */
+  h2 { break-after: avoid; page-break-after: avoid; }
+  h2 + article { break-before: avoid; page-break-before: avoid; }
+  .role-head { break-after: avoid; page-break-after: avoid; }
+  .role-title { break-after: avoid; page-break-after: avoid; }
+  .role-meta { break-after: avoid; page-break-after: avoid; break-before: avoid; page-break-before: avoid; }
+  .subblock-label { break-after: avoid; page-break-after: avoid; }
+  .bullets { break-before: avoid; page-break-before: avoid; }
+  .bullets li { break-inside: avoid; page-break-inside: avoid; }
+  .bullets li:first-child { break-before: avoid; page-break-before: avoid; }
+  .project { break-inside: avoid; page-break-inside: avoid; }
+  .edu-item { break-inside: avoid; page-break-inside: avoid; }
+  .metrics li { break-inside: avoid; page-break-inside: avoid; }
 
-        .contact-info span:hover {
-            transform: translateY(-2px);
-        }
+  /* Force the Education section (and everything that follows it)
+     onto its own page so the heading is never stranded. */
+  .education {
+    break-before: page;
+    page-break-before: always;
+  }
+}
 
-        .contact-info a {
-            color: var(--color-primary);
-            text-decoration: none;
-            transition: color var(--transition-speed), text-shadow var(--transition-speed);
-        }
+.toolbar {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  z-index: 10;
+  display: flex;
+  gap: 8px;
+}
+.toolbar button {
+  background: var(--paper);
+  color: var(--ink);
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  padding: 8px 14px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.toolbar button:hover {
+  background: var(--accent);
+  color: var(--paper);
+  border-color: var(--accent);
+}
 
-        .contact-info a:hover { 
-            text-decoration: underline;
-            text-shadow: 0 0 8px var(--color-primary);
-        }
+.masthead {
+  text-align: center;
+  margin-bottom: 22pt;
+  padding-bottom: 16pt;
+  border-bottom: 0.6pt solid var(--rule);
+  position: relative;
+}
+.masthead::after {
+  content: "";
+  display: block;
+  width: 36pt;
+  height: 1.2pt;
+  background: var(--accent);
+  position: absolute;
+  bottom: -0.6pt;
+  left: 50%;
+  transform: translateX(-50%);
+}
 
-        .contact-info i {
-            color: var(--color-primary);
-        }
+.name {
+  font-family: 'Source Serif 4', Georgia, 'Times New Roman', serif;
+  font-style: normal;
+  font-weight: 600;
+  font-size: 38pt;
+  line-height: 1;
+  letter-spacing: -0.015em;
+  margin: 0 0 7pt 0;
+  color: var(--ink);
+  font-variation-settings: "opsz" 60;
+}
 
-        .summary {
-            background: var(--bg-secondary);
-            padding: 20px;
-            border-left: 4px solid var(--color-primary);
-            margin-bottom: 25px;
-            border-radius: 8px;
-            box-shadow: 0 2px 8px var(--shadow-light);
-            transition: all var(--transition-speed);
-        }
+.title-line {
+  font-family: 'Inter', sans-serif;
+  font-size: 8.6pt;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--accent);
+  font-weight: 700;
+  margin: 0 auto 11pt;
+  padding: 3.5pt 11pt 3pt;
+  background: var(--tag-bg);
+  border-radius: 999px;
+  display: inline-block;
+}
 
-        .summary:hover {
-            box-shadow: 0 4px 12px var(--shadow-medium);
-            transform: translateX(2px);
-        }
+.contact-line {
+  font-family: 'Inter', sans-serif;
+  font-size: 8.6pt;
+  letter-spacing: 0;
+  color: var(--muted);
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8pt;
+  align-items: center;
+  font-weight: 400;
+}
+.contact-line .dot {
+  display: inline-block;
+  width: 3pt;
+  height: 3pt;
+  background: var(--accent);
+  border-radius: 50%;
+  vertical-align: middle;
+}
+.contact-line a { color: inherit; text-decoration: none; }
+.contact-line a:hover { color: var(--accent); }
 
-        h2 {
-            font-size: 14pt;
-            color: var(--color-primary-dark);
-            border-bottom: 2px solid var(--border-primary);
-            padding-bottom: 8px;
-            margin-top: 30px;
-            margin-bottom: 20px;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            position: relative;
-        }
+section { margin-bottom: 14pt; }
 
-        h2:after {
-            content: '';
-            position: absolute;
-            bottom: -2px;
-            left: 0;
-            width: 60px;
-            height: 2px;
-            background: var(--color-accent);
-        }
+main { counter-reset: section; }
 
-        .experience-item, .education-item { 
-            margin-bottom: 30px;
-            padding: 20px;
-            background: var(--bg-secondary);
-            border-radius: 8px;
-            box-shadow: 0 2px 6px var(--shadow-light);
-            transition: all var(--transition-speed);
-        }
+h2 {
+  font-family: 'Inter', sans-serif;
+  font-size: 9pt;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--ink);
+  margin: 0 0 10pt 0;
+  padding-bottom: 4.5pt;
+  border-bottom: 0.5pt solid var(--rule);
+  position: relative;
+  counter-increment: section;
+}
+h2::before {
+  content: counter(section, decimal-leading-zero) "  /  ";
+  color: var(--accent);
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  margin-right: 1pt;
+}
+h2::after {
+  content: "";
+  position: absolute;
+  bottom: -0.5pt;
+  left: 0;
+  width: 24pt;
+  height: 1.4pt;
+  background: var(--accent);
+}
 
-        .experience-item:hover, .education-item:hover {
-            box-shadow: 0 4px 12px var(--shadow-medium);
-            transform: translateY(-2px);
-        }
+.summary p {
+  margin: 0;
+  font-size: 10.25pt;
+  line-height: 1.6;
+  color: var(--ink);
+  text-align: left;
+}
+.summary p::first-letter {
+  font-family: 'Source Serif 4', Georgia, serif;
+  font-weight: 700;
+  font-size: 36pt;
+  line-height: 0.9;
+  float: left;
+  color: var(--accent);
+  margin: 4pt 7pt -3pt 0;
+  font-variation-settings: "opsz" 60;
+}
 
-        .job-header { 
-            display: flex; 
-            justify-content: space-between; 
-            align-items: baseline;
-            margin-bottom: 10px;
-        }
+.competencies dl {
+  margin: 0;
+  display: grid;
+  grid-template-columns: 86pt 1fr;
+  gap: 5pt 14pt;
+}
+.competencies dt {
+  font-family: 'Inter', sans-serif;
+  font-size: 8.4pt;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--accent);
+  font-weight: 700;
+  padding-top: 1.5pt;
+}
+.competencies dd {
+  margin: 0;
+  font-size: 9.75pt;
+  line-height: 1.55;
+  color: var(--ink);
+}
 
-        .job-title { 
-            font-size: 12pt; 
-            font-weight: 700; 
-            color: var(--color-primary);
-            margin-bottom: 5px;
-        }
+.role { margin-bottom: 12pt; }
+.role:last-child { margin-bottom: 0; }
 
-        .company-name { 
-            font-size: 11pt; 
-            font-weight: 600; 
-            color: var(--text-secondary);
-        }
+.role-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 1pt;
+  gap: 12pt;
+}
+.role-title {
+  font-family: 'Source Serif 4', Georgia, serif;
+  font-style: normal;
+  font-weight: 600;
+  font-size: 12.5pt;
+  color: var(--ink);
+  margin: 0;
+  letter-spacing: -0.005em;
+  font-variation-settings: "opsz" 32;
+}
+.role-date {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 8.4pt;
+  color: var(--muted);
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  font-weight: 400;
+}
+.role-meta {
+  font-size: 9.5pt;
+  color: var(--muted);
+  margin: 1pt 0 5pt 0;
+}
+.role-meta .company {
+  color: var(--ink);
+  font-weight: 600;
+}
+.role-meta .sep {
+  color: var(--rule);
+  margin: 0 4pt;
+}
 
-        .job-meta { 
-            font-size: 10pt; 
-            color: var(--text-tertiary); 
-            font-style: italic; 
-            margin-bottom: 15px;
-            padding: 5px 10px;
-            background: var(--bg-tertiary);
-            border-radius: 4px;
-            display: inline-block;
-        }
+.bullets { margin: 0; padding: 0; list-style: none; }
+.bullets li {
+  position: relative;
+  padding-left: 13pt;
+  margin-bottom: 4pt;
+  font-size: 9.75pt;
+  line-height: 1.55;
+  color: var(--ink);
+  text-align: left;
+}
+.bullets li::before {
+  content: "▸";
+  position: absolute;
+  left: 0;
+  top: 0.2pt;
+  color: var(--accent);
+  font-weight: 600;
+  font-family: 'Inter', sans-serif;
+  font-size: 9pt;
+}
+.bullets li b, .bullets li strong {
+  color: var(--ink);
+  font-weight: 600;
+}
 
-        .achievements { 
-            list-style: none; 
-            padding-left: 0;
-        }
+.subblock-label {
+  font-family: 'Inter', sans-serif;
+  font-size: 8.2pt;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--accent);
+  margin: 7pt 0 3pt;
+  font-weight: 700;
+}
 
-        .achievements li { 
-            position: relative; 
-            padding-left: 25px; 
-            margin-bottom: 12px;
-            color: var(--text-primary);
-            line-height: 1.7;
-        }
+.project {
+  margin-bottom: 8pt;
+  padding-bottom: 7pt;
+  border-bottom: 0.3pt dotted var(--rule);
+}
+.project:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+  margin-bottom: 0;
+}
+.project-name {
+  font-family: 'Source Serif 4', Georgia, serif;
+  font-style: normal;
+  font-weight: 600;
+  font-size: 10.75pt;
+  color: var(--ink);
+  margin: 0;
+  display: inline;
+  font-variation-settings: "opsz" 32;
+}
+.project-stack {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 8pt;
+  color: var(--muted);
+  letter-spacing: 0;
+  margin-left: 6pt;
+}
+.project p {
+  margin: 2.5pt 0 0;
+  font-size: 9.75pt;
+  line-height: 1.55;
+  color: var(--ink);
+  text-align: left;
+}
 
-        .achievements li:before { 
-            content: "▸"; 
-            position: absolute; 
-            left: 0; 
-            color: var(--color-primary); 
-            font-weight: bold;
-            font-size: 14pt;
-        }
+.edu-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 5pt;
+  gap: 12pt;
+}
+.edu-item:last-child { margin-bottom: 0; }
+.edu-degree {
+  font-family: 'Source Serif 4', Georgia, serif;
+  font-style: normal;
+  font-weight: 600;
+  font-size: 10.5pt;
+  color: var(--ink);
+  font-variation-settings: "opsz" 32;
+}
+.edu-institution {
+  color: var(--muted);
+  font-size: 9.5pt;
+  margin-left: 4pt;
+  font-family: 'Inter', sans-serif;
+}
+.edu-date {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 8.4pt;
+  color: var(--muted);
+  white-space: nowrap;
+}
 
-        .project { 
-            background: var(--bg-accent); 
-            padding: 20px; 
-            border-radius: 8px;
-            margin-bottom: 20px;
-            border: 1px solid var(--border-secondary);
-            transition: all var(--transition-speed);
-        }
+.metrics {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4pt 18pt;
+}
+.metrics li {
+  font-size: 9.5pt;
+  line-height: 1.45;
+  color: var(--ink);
+  position: relative;
+  padding-left: 14pt;
+}
+.metrics li::before {
+  content: "→";
+  position: absolute;
+  left: 0;
+  color: var(--accent);
+  font-weight: 600;
+  font-family: 'Inter', sans-serif;
+}
 
-        .project:hover {
-            box-shadow: 0 4px 12px var(--shadow-medium);
-            transform: translateY(-2px);
-            border-color: var(--color-primary);
-        }
+.closer {
+  margin-top: 14pt;
+  padding-top: 10pt;
+  border-top: 0.3pt solid var(--rule);
+  text-align: center;
+  font-family: 'Inter', sans-serif;
+  font-size: 7.6pt;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
 
-        .project-title { 
-            font-size: 11.5pt; 
-            font-weight: 700; 
-            color: var(--color-primary); 
-            margin-bottom: 8px;
-        }
-
-        .project-tech { 
-            font-size: 9.5pt; 
-            color: var(--text-tertiary); 
-            margin-bottom: 12px; 
-            font-style: italic;
-            padding: 4px 8px;
-            background: var(--bg-tertiary);
-            border-radius: 4px;
-            display: inline-block;
-        }
-
-        .detail-section { 
-            margin-bottom: 10px;
-            color: var(--text-primary);
-            line-height: 1.6;
-        }
-
-        .detail-label { 
-            font-weight: 600; 
-            color: var(--color-primary-dark);
-            display: inline-block;
-            min-width: 80px;
-        }
-
-        .skills-grid { 
-            display: grid; 
-            grid-template-columns: repeat(2, 1fr); 
-            gap: 15px;
-        }
-
-        .skill-category { 
-            background: var(--bg-secondary); 
-            padding: 15px; 
-            border-radius: 8px;
-            border: 1px solid var(--border-secondary);
-            transition: all var(--transition-speed);
-        }
-
-        .skill-category:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 4px 8px var(--shadow-medium);
-            border-color: var(--color-primary);
-        }
-
-        .skill-title { 
-            font-weight: 700; 
-            color: var(--color-primary); 
-            margin-bottom: 8px;
-            font-size: 11pt;
-        }
-
-        .skill-items { 
-            font-size: 10pt; 
-            color: var(--text-secondary);
-            line-height: 1.5;
-        }
-
-        .education-item .degree { 
-            font-weight: 700; 
-            color: var(--color-primary);
-            margin-bottom: 5px;
-        }
-
-        .education-item .institution { 
-            color: var(--text-secondary);
-            margin-bottom: 5px;
-        }
-
-        .edu-meta { 
-            font-size: 10pt; 
-            color: var(--text-tertiary); 
-            font-style: italic;
-            padding: 4px 8px;
-            background: var(--bg-tertiary);
-            border-radius: 4px;
-            display: inline-block;
-        }
-
-        .metrics { 
-            display: flex; 
-            gap: 15px; 
-            flex-wrap: wrap;
-            margin-top: 20px;
-        }
-
-        .metric { 
-            background: var(--bg-tertiary); 
-            padding: 12px 18px; 
-            border-radius: 8px; 
-            font-size: 10pt;
-            border: 1px solid var(--border-secondary);
-            transition: all var(--transition-speed);
-        }
-
-        .metric:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 4px 8px var(--shadow-medium);
-            border-color: var(--color-primary);
-        }
-
-        .metric-value { 
-            font-weight: 700; 
-            color: var(--color-primary);
-            font-size: 11pt;
-        }
-
-        /* Theme toggle button (optional) */
-        .theme-toggle {
-            position: fixed;
-            top: 20px;
-            right: 20px;
-            background: var(--bg-secondary);
-            border: 2px solid var(--color-primary);
-            border-radius: 50%;
-            width: 50px;
-            height: 50px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            transition: all var(--transition-speed);
-            z-index: 1000;
-        }
-
-        .theme-toggle:hover {
-            transform: rotate(180deg);
-            box-shadow: 0 0 20px var(--color-primary);
-        }
-
-        .theme-toggle i {
-            color: var(--color-primary);
-            font-size: 20px;
-        }
-
-        /* Smooth scrolling */
-        html {
-            scroll-behavior: smooth;
-        }
-
-        /* Custom scrollbar for dark mode */
-        @media (prefers-color-scheme: dark) {
-            ::-webkit-scrollbar {
-                width: 12px;
-            }
-            
-            ::-webkit-scrollbar-track {
-                background: var(--bg-secondary);
-            }
-            
-            ::-webkit-scrollbar-thumb {
-                background: var(--color-primary);
-                border-radius: 6px;
-            }
-            
-            ::-webkit-scrollbar-thumb:hover {
-                background: var(--color-accent);
-            }
-        }
-
-        @media (max-width: 768px) {
-            .container { 
-                padding: 20px;
-                box-shadow: none;
-            }
-            
-            header {
-                margin: -20px -20px 20px -20px;
-                border-radius: 0;
-            }
-            
-            h1 { font-size: 22pt; }
-            
-            .contact-info { 
-                flex-direction: column; 
-                gap: 8px;
-            }
-            
-            .contact-info span { 
-                justify-content: center;
-            }
-            
-            .skills-grid { 
-                grid-template-columns: 1fr;
-            }
-            
-            .theme-toggle {
-                top: 10px;
-                right: 10px;
-                width: 40px;
-                height: 40px;
-            }
-        }
-
-        /* Print styles */
-        @media print {
-            .theme-toggle {
-                display: none;
-            }
-            
-            body {
-                background: white;
-                color: black;
-            }
-            
-            .container {
-                box-shadow: none;
-            }
-        }
-    </style>
+@media (max-width: 220mm) {
+  body {
+    width: 100%;
+    margin: 0;
+    padding: 24px 18px;
+    box-shadow: none;
+  }
+  .competencies dl { grid-template-columns: 1fr; gap: 0pt; }
+  .competencies dt { margin-top: 5pt; }
+  .metrics { grid-template-columns: 1fr; }
+  .role-head { flex-direction: column; gap: 0; }
+  .edu-item { flex-direction: column; gap: 0; }
+}
+</style>
 </head>
 <body>
-    <!-- Optional theme toggle button -->
-    <div class="theme-toggle" onclick="toggleTheme()" title="Toggle Dark/Light Mode">
-        <i class="fas fa-adjust"></i>
-    </div>
 
-    <div class="container">
-        <header>
-            <h1>BASIM BASHIR</h1>
-            <div class="contact-info">
-                <span><i class="fas fa-phone"></i> <a href="tel:+923017144499">(+92)3017144499</a></span>
-                <span><i class="fas fa-envelope"></i> <a href="mailto:basim.bashir0968@gmail.com">basim.bashir0968@gmail.com</a></span>
-                <span><i class="fas fa-map-marker-alt"></i> Lahore, Pakistan</span>
-                <span>
-                    <a href="https://www.linkedin.com/in/basim-bashir-035403214/" target="_blank">
-                        <i class="fab fa-linkedin"></i> LinkedIn
-                    </a>
-                </span>
-                <span>
-                    <a href="https://github.com/basimbashir" target="_blank">
-                        <i class="fab fa-github"></i> GitHub
-                    </a>
-                </span>
-            </div>
-        </header>
+<div class="toolbar" data-screen-only>
+  <button id="themeBtn" type="button">Light / Dark</button>
+</div>
 
-        <section class="summary">
-            <strong>Senior AI Engineer with 5+ years of experience</strong> architecting and deploying production-grade AI systems across computer vision, NLP, and generative AI domains. Proven track record of building scalable ML infrastructure handling 100K+ daily predictions, reducing operational costs by 40%, and improving model accuracy by 25%. Expert in transforming complex business requirements into robust AI solutions using PyTorch, TensorFlow, and modern MLOps practices. Specialized in multi-modal AI systems, automated testing frameworks, and enterprise-scale deployment strategies.
-        </section>
+<header class="masthead">
+  <h1 class="name">Basim Bashir</h1>
+  <p class="title-line">Applied AI Engineer</p>
+  <p class="contact-line">
+    <span>Pakistan</span>
+    <span class="dot"></span>
+    <a href="tel:+923017144499">+92 301 7144 499</a>
+    <span class="dot"></span>
+    <a href="mailto:basim.bashir0968@gmail.com">basim.bashir0968@gmail.com</a>
+    <span class="dot"></span>
+    <a href="https://github.com/BasimBashir">github.com/BasimBashir</a>
+    <span class="dot"></span>
+    <a href="https://www.linkedin.com/in/basim-bashir-ai/">linkedin.com/in/basim-bashir-ai</a>
+  </p>
+</header>
 
-        <section>
-            <h2>Professional Experience</h2>
-            
-            <div class="experience-item">
-                <div class="job-header">
-                    <div>
-                        <div class="job-title">Senior Applied AI Engineer</div>
-                        <div class="company-name">OuterAspect IP Ltd, Auckland, New Zealand</div>
-                    </div>
-                </div>
-                <div class="job-meta">
-                    <span>January 2024 - Present | Remote</span>
-                </div>
-                <ul class="achievements">
-                    <li>Architected enterprise-grade voice AI system integrating custom TTS/ASR models with autoregressive transformers, achieving 95% accuracy in customer intent recognition and reducing call center costs by 40%</li>
-                    <li>Deployed production computer vision suite for UK poultry industry: automated weight estimation (30 classes), spy camera detection, and slaughterhouse QC systems processing 100K+ chickens daily across 3 facilities</li>
-                    <li>Engineered production-ready image generation pipeline using fine-tuned Stable Diffusion with LoRA adapters, generating 10,000+ personalized marketing assets monthly with 3x faster turnaround</li>
-                    <li>Developed multi-modal web scraping infrastructure leveraging Vision-Language Models for B2B lead generation, extracting and enriching 50K+ qualified leads with 85% accuracy</li>
-                    <li>Built automated 3D asset generation system using diffusion models and neural rendering, reducing modeler onboarding time from 2 weeks to 3 days</li>
-                </ul>
-            </div>
+<main>
 
-            <div class="experience-item">
-                <div class="job-header">
-                    <div>
-                        <div class="job-title">Computer Vision Engineer</div>
-                        <div class="company-name">TW-Spark Game Studios, Islamabad, Pakistan</div>
-                    </div>
-                </div>
-                <div class="job-meta">
-                    <span>July 2023 - December 2023</span>
-                </div>
-                <ul class="achievements">
-                    <li>Developed real-time cricket ball tracking system using YOLO v8 and Kalman filters, achieving 92% tracking accuracy at 60 FPS for broadcast-quality sports analytics</li>
-                    <li>Built automated highlight generation platform processing 100+ hours of match footage weekly, reducing manual editing time by 90% using temporal action localization</li>
-                    <li>Designed reinforcement learning coaching agents using PPO algorithm, analyzing player biomechanics to provide personalized training recommendations for 200+ athletes</li>
-                    <li>Implemented trajectory prediction model using LSTM networks for LBW analysis, achieving 88% accuracy in decision review system simulations</li>
-                </ul>
-            </div>
+<section class="summary">
+  <h2>Profile</h2>
+  <p>Applied AI Engineer with 5+ years shipping production AI systems across Generative AI, Computer Vision, NLP, multi-agent architectures, and real-time speech. Architected a 14-agent legal AI platform delivering ~97% LLM-token reduction and 2,500+ passing tests; built a sub-300&nbsp;ms speech-native conversational AI; delivered an autonomous voice-cloning agent with 30% TTS and 40% API speedups; in parallel, shipped 5+ industrial computer-vision systems for international agriculture and security clients. End-to-end ownership across research, architecture, deployment, and operations.</p>
+</section>
 
-            <div class="experience-item">
-                <div class="job-header">
-                    <div>
-                        <div class="job-title">Full Stack Data Scientist</div>
-                        <div class="company-name">Visibility Bots, Faisalabad, Pakistan</div>
-                    </div>
-                </div>
-                <div class="job-meta">
-                    <span>January 2022 - June 2023</span>
-                </div>
-                <ul class="achievements">
-                    <li>Architected end-to-end AI security platform using transformer-based models for anomaly detection, monitoring 50+ facilities with 99.5% uptime</li>
-                    <li>Developed intelligent HR automation suite using BERT for resume parsing and job matching, processing 10,000+ applications with 80% reduction in screening time</li>
-                    <li>Built production chatbot infrastructure using fine-tuned GPT-2 and LangChain, handling 5,000+ daily customer interactions with 85% resolution rate</li>
-                    <li>Implemented real-time fall detection system using pose estimation and temporal CNNs, achieving 96% accuracy with <100ms latency</li>
-                    <li>Deployed scalable FastAPI microservices architecture on Kubernetes, handling 1M+ API requests daily with p99 latency under 200ms</li>
-                </ul>
-            </div>
-        </section>
+<section class="competencies">
+  <h2>Core Competencies</h2>
+  <dl>
+    <dt>GenAI &amp; LLMs</dt>
+    <dd>GPT-4o, Claude, Gemini 2.5, Llama&nbsp;3.2, GPT-4V, LLaVA, MiniCPM-o, SDXL, Flux, LoRA training (Kohya), RAG, hybrid retrieval (vector + graph + BM25), LangChain, LangGraph, Cognee, MCP, agent orchestration, prompt engineering</dd>
 
-        <section>
-            <h2>Key Projects & Technical Achievements</h2>
-            
-            <div class="project">
-                <div class="project-title">AI-Powered Poultry Management Suite for UK Farms (Production Deployment)</div>
-                <div class="project-tech">Technologies: YOLOv8/v11, Computer Vision, Thermal Imaging, Edge Computing, Real-time Processing</div>
-                <div class="project-details">
-                    <div class="detail-section">
-                        <span class="detail-label">Challenge:</span> Build comprehensive computer vision system for UK poultry farms: automated chicken counting, weight estimation (30 weight/age classes), spy camera detection, and quality control at slaughterhouse with 24/7 operation
-                    </div>
-                    <div class="detail-section">
-                        <span class="detail-label">Solution:</span> Developed multi-component system: (1) Weight estimation using YOLOv8l with focal loss, achieving 0.70+ mAP through advanced augmentation and 600-epoch training on 2400+ manually annotated images; (2) Night-vision spy camera detection system using thermal imaging to identify trespasser surveillance equipment; (3) Real-time head-severing QC on conveyor systems with instant UI alerts for packaging line workers
-                    </div>
-                    <div class="detail-section">
-                        <span class="detail-label">Impact:</span> Successfully deployed across 3 UK facilities, processing 100K+ chickens daily with 95% detection accuracy, prevented security breaches through spy camera detection, reduced quality control errors by 85%, saved £200K annually in manual inspection costs
-                    </div>
-                    <div class="detail-section">
-                        <span class="detail-label">Key Learning:</span> Mastered ceiling-mounted camera calibration, multi-scale training for varying perspectives, real-time edge deployment constraints, thermal imaging integration, and building mission-critical systems with 99.9% uptime requirements
-                    </div>
-                </div>
-            </div>
+    <dt>Computer Vision</dt>
+    <dd>YOLOv5/v8/v11/v26, RT-DETR, DINOv2, ViT, ArcFace, OpenCV, segmentation, OCR, ByteTrack, custom IoU-aware Hungarian tracking, tiled inference, super-resolution</dd>
 
-            <div class="project">
-                <div class="project-title">Android Emulator Automation Infrastructure for Social Media Testing</div>
-                <div class="project-tech">Technologies: Python, Appium, Docker, Kubernetes, Flask, Magisk, PostgreSQL</div>
-                <div class="project-details">
-                    <div class="detail-section">
-                        <span class="detail-label">Challenge:</span> Build scalable infrastructure to automate 100+ concurrent Android emulators for social media testing while avoiding bot detection
-                    </div>
-                    <div class="detail-section">
-                        <span class="detail-label">Solution:</span> Architected 5-phase system with KVM acceleration, Appium automation, anti-detection fingerprinting using Magisk modules, proxy rotation, and Kubernetes orchestration. Implemented custom device fingerprint generation, sensor simulation via Frida, and load balancing across emulator pools
-                    </div>
-                    <div class="detail-section">
-                        <span class="detail-label">Impact:</span> Achieved 100+ automated actions/hour with 10 emulators, 95% success rate in avoiding detection, reduced testing time by 80%, and enabled CI/CD integration for mobile app testing
-                    </div>
-                    <div class="detail-section">
-                        <span class="detail-label">Key Learning:</span> Mastered Android internals, reverse engineering detection mechanisms, distributed system design patterns, and building resilient automation frameworks at scale
-                    </div>
-                </div>
-            </div>
+    <dt>Speech &amp; Audio</dt>
+    <dd>Whisper, Silero VAD, autoregressive TTS, diffusion vocoders, voice cloning, real-time streaming pipelines, WebRTC, barge-in detection</dd>
 
-            <div class="project">
-                <div class="project-title">Multi-Modal AI Customer Intelligence Platform</div>
-                <div class="project-tech">Technologies: Vision Transformers, CLIP, LangChain, Vector Databases, Ray, MLflow</div>
-                <div class="project-details">
-                    <div class="detail-section">
-                        <span class="detail-label">Challenge:</span> Extract actionable insights from unstructured multi-modal data (images, PDFs, websites) for B2B lead generation
-                    </div>
-                    <div class="detail-section">
-                        <span class="detail-label">Solution:</span> Built distributed scraping infrastructure using Vision-Language models for content understanding, implemented semantic search with FAISS vector database, and created knowledge graphs for entity relationship mapping
-                    </div>
-                    <div class="detail-section">
-                        <span class="detail-label">Impact:</span> Processed 1M+ web pages monthly, identified 50K+ qualified leads with 85% accuracy, reduced customer acquisition cost by 35%
-                    </div>
-                    <div class="detail-section">
-                        <span class="detail-label">Key Learning:</span> Advanced prompt engineering for VLMs, efficient embedding strategies, handling multi-modal data at scale, and building production RAG systems
-                    </div>
-                </div>
-            </div>
+    <dt>MLOps &amp; Backend</dt>
+    <dd>Docker, Kubernetes, AWS, CI/CD, FastAPI, Flask, Django, async/streaming services, Playwright, Redis, Prometheus, structured logging, GPU optimization</dd>
 
-            <div class="project">
-                <div class="project-title">Real-Time Sports Analytics Computer Vision System</div>
-                <div class="project-tech">Technologies: YOLO v8, OpenCV, TensorRT, ONNX, C++, GStreamer</div>
-                <div class="project-details">
-                    <div class="detail-section">
-                        <span class="detail-label">Challenge:</span> Track fast-moving cricket balls in varying lighting conditions with broadcast-quality latency requirements
-                    </div>
-                    <div class="detail-section">
-                        <span class="detail-label">Solution:</span> Optimized YOLO v8 with TensorRT for edge deployment, implemented Kalman filtering for trajectory smoothing, and built custom GStreamer pipeline for video processing
-                    </div>
-                    <div class="detail-section">
-                        <span class="detail-label">Impact:</span> Achieved 92% tracking accuracy at 60 FPS, reduced inference latency to 8ms, deployed across 20+ stadiums
-                    </div>
-                    <div class="detail-section">
-                        <span class="detail-label">Key Learning:</span> Model quantization techniques, real-time video processing optimization, edge AI deployment, and handling environmental variations in production CV systems
-                    </div>
-                </div>
-            </div>
-        </section>
+    <dt>Data Engineering</dt>
+    <dd>PostgreSQL + pgvector, Neo4j, ChromaDB, MongoDB, SQLite, Firestore, ETL pipelines, OCR enrichment, multi-source ingestion</dd>
+  </dl>
+</section>
 
-        <section>
-            <h2>Technical Skills</h2>
-            <div class="skills-grid">
-                <div class="skill-category">
-                    <div class="skill-title">AI/ML Frameworks</div>
-                    <div class="skill-items">PyTorch, TensorFlow, Transformers, Diffusers, LangChain, Ray, JAX, ONNX, TensorRT, Triton Inference Server</div>
-                </div>
-                <div class="skill-category">
-                    <div class="skill-title">Computer Vision</div>
-                    <div class="skill-items">YOLO, Vision Transformers, Stable Diffusion, LoRA, OpenCV, Detectron2, MMDetection, 3D Reconstruction</div>
-                </div>
-                <div class="skill-category">
-                    <div class="skill-title">NLP & GenAI</div>
-                    <div class="skill-items">LLM Fine-tuning (Llama, Mistral), RAG Systems, Vector Databases, Prompt Engineering, TTS/ASR, Whisper</div>
-                </div>
-                <div class="skill-category">
-                    <div class="skill-title">MLOps & Infrastructure</div>
-                    <div class="skill-items">Docker, Kubernetes, MLflow, Weights & Biases, AWS SageMaker, Model Monitoring, A/B Testing</div>
-                </div>
-                <div class="skill-category">
-                    <div class="skill-title">Backend & APIs</div>
-                    <div class="skill-items">FastAPI, Flask, Django, gRPC, GraphQL, Redis, PostgreSQL, MongoDB, Elasticsearch</div>
-                </div>
-                <div class="skill-category">
-                    <div class="skill-title">Cloud & DevOps</div>
-                    <div class="skill-items">AWS (EC2, S3, Lambda), GCP, CI/CD, Terraform, Prometheus, Grafana, ELK Stack</div>
-                </div>
-            </div>
-        </section>
+<section class="experience">
+  <h2>Experience</h2>
 
-        <section>
-            <h2>Education & Certifications</h2>
-            <div class="education-item">
-                <div class="degree">Bachelor of Software Engineering</div>
-                <div class="institution">Riphah International University, Faisalabad</div>
-                <div class="edu-meta">2018 - 2022 | CGPA: 3.69/4.0</div>
-            </div>
-            <div class="education-item">
-                <div class="degree">Advanced Machine Learning & Deep Learning Certification</div>
-                <div class="institution">NAVTTEC, Government of Pakistan</div>
-                <div class="edu-meta">2022 - 2023</div>
-            </div>
-            <div class="education-item">
-                <div class="degree">Cloud Computing Specialization (Docker & Kubernetes)</div>
-                <div class="institution">PIAIC - Presidential Initiative</div>
-                <div class="edu-meta">2019 - 2021</div>
-            </div>
-        </section>
+  <article class="role">
+    <header class="role-head">
+      <h3 class="role-title">Applied AI Engineer</h3>
+      <div class="role-date">Jan 2024 — Present</div>
+    </header>
+    <p class="role-meta"><span class="company">OuterAspect IP Ltd</span><span class="sep">·</span>Auckland, New Zealand (Remote)</p>
+    <ul class="bullets">
+      <li>Architected <b>Iron Fleet</b>, a 14-agent legal AI platform for debt-recovery and dispute-resolution; introduced an Agent Skills progressive-loading pattern that achieved <b>~97% LLM-token reduction</b> per case and substantially improved local-model task accuracy versus baseline; shipped Phase&nbsp;1 to production with <b>2,500+ passing tests</b> under a strict per-case cost ceiling.</li>
+      <li>Built a real-time conversational AI platform achieving <b>sub-300&nbsp;ms turn-around latency</b> with low-latency barge-in detection using MiniCPM-o, Silero VAD, WebRTC, and ChromaDB-injected business context; delivered an open-source alternative to proprietary real-time speech APIs supporting concurrent multi-call execution.</li>
+      <li>Designed an autonomous voice-cloning agent (Whisper&nbsp;+ custom diffusion vocoder&nbsp;+ autoregressive TTS) powering an AI customer-care system that handles calls without human intervention; <b>reduced TTS generation time by 30% and API response latency by 40%</b>.</li>
+      <li>Engineered a generative ad-creative engine using SDXL, Flux, and custom-trained LoRAs (Kohya pipeline + custom Gradio dataset-curation tooling) producing professional-grade product photography and marketing assets at scale; <b>improved training-data efficiency by 25%</b>.</li>
+      <li>Shipped a multimodal extraction module (PyMuPDF + 4-bit quantized MiniCPM-llama3 VLM running on 3&nbsp;GB VRAM) for B2B customer-acquisition pipelines; achieved <b>90% accuracy</b> in image processing and description generation across heterogeneous PDFs.</li>
+      <li>Prototyped a meta-agent epistemic-memory architecture using a temporal knowledge graph and a novel <i>Justified Variance</i> pattern that prevents repeat-failure loops; <b>63% scenario pass-rate</b> on a 30-task synthetic benchmark and <b>reduced adversarial false-positives from 42%&nbsp;→&nbsp;17%</b>.</li>
+    </ul>
+  </article>
 
-        <section>
-            <h2>Key Metrics & Achievements</h2>
-            <div class="metrics">
-                <div class="metric"><span class="metric-value">25%</span> average model accuracy improvement</div>
-                <div class="metric"><span class="metric-value">40%</span> operational cost reduction</div>
-                <div class="metric"><span class="metric-value">100K+</span> daily predictions in production</div>
-                <div class="metric"><span class="metric-value">90%</span> automation rate achieved</div>
-                <div class="metric"><span class="metric-value">5M+</span> data points processed monthly</div>
-                <div class="metric"><span class="metric-value">15+</span> production AI systems deployed</div>
-            </div>
-        </section>
-    </div>
+  <article class="role">
+    <header class="role-head">
+      <h3 class="role-title">Independent AI Contractor — Applied AI Engineer</h3>
+      <div class="role-date">2024 — Present</div>
+    </header>
+    <p class="role-meta"><span class="company">UK and Australia-based clients</span><span class="sep">·</span>Remote</p>
 
-    <script>
-        // Optional theme toggle functionality
-        function toggleTheme() {
-            const body = document.body;
-            const currentTheme = body.getAttribute('data-theme');
-            
-            if (currentTheme === 'dark') {
-                body.removeAttribute('data-theme');
-                localStorage.setItem('theme', 'light');
-            } else {
-                body.setAttribute('data-theme', 'dark');
-                localStorage.setItem('theme', 'dark');
-            }
-        }
+    <p class="subblock-label">UK agriculture &amp; security client (ongoing)</p>
+    <ul class="bullets">
+      <li>Delivered an industrial <b>egg-counting system</b> (YOLOv5 + centroid tracker + ROI line-counting) with CLI, FastAPI service, web dashboard, RTSP streaming, and Dockerized GPU deployment supporting concurrent inference sessions.</li>
+      <li>Shipped a <b>chicken-wings counting system</b> for high-speed conveyor (YOLOv8s + custom IoU + distance + temporal-penalty Hungarian tracker) handling overlapping objects at 30 fps; introduced bbox-aware ROI logic and one-way conveyor semantics to eliminate phantom counts.</li>
+      <li>Built a <b>covert-camera detection system</b> across two iterations: v1 used a heuristic ensemble (circular/rectangular/manufactured/colour-anomaly + SSIM change detection) achieving <b>95% recall, 80% precision</b>; v2 transitioned to deep learning (YOLOv26, tiled 256-pixel inference w/ 25% overlap, optional 4× super-resolution, global NMS) achieving <b>77% AP50</b>.</li>
+      <li>Architected <b>ArkAI</b>, an agentic system for the same client; pipeline of in-flight contracts includes slaughter-quality and empty-shackle conveyor detection, flocking/huddling behavioural analytics, mishandling detection, intruder-alert system, and worker-fall detection.</li>
+    </ul>
 
-        // Load saved theme preference
-        document.addEventListener('DOMContentLoaded', function() {
-            const savedTheme = localStorage.getItem('theme');
-            if (savedTheme === 'dark') {
-                document.body.setAttribute('data-theme', 'dark');
-            }
-        });
+    <p class="subblock-label">Australia health-tech client (ongoing)</p>
+    <ul class="bullets">
+      <li>Built <b>calorieAI</b>, a full-stack VLM-driven nutrition product using Gemini&nbsp;2.5 Flash with schema-constrained prompting (90% parse success), Firestore real-time sync, and a personalisation pipeline (profile → BMR/TDEE → workout plan → contextual coaching); React + TypeScript + Vite frontend.</li>
+    </ul>
+  </article>
 
-        // Add smooth animations on scroll
-        const observerOptions = {
-            threshold: 0.1,
-            rootMargin: '0px 0px -50px 0px'
-        };
+  <article class="role">
+    <header class="role-head">
+      <h3 class="role-title">Computer Vision Engineer</h3>
+      <div class="role-date">Jul 2023 — Dec 2023</div>
+    </header>
+    <p class="role-meta"><span class="company">TW-Spark Game Studios</span><span class="sep">·</span>Islamabad, Pakistan</p>
+    <ul class="bullets">
+      <li>Developed deep-learning models for cricket ball detection and tracking using YOLOv8 and RT-DETR for the Pakistan Cricket Board's <b>ViCriC Mega Project</b>, <b>improving tracking accuracy by 15%</b>.</li>
+      <li>Built an automated cricket-highlight generation system that produced match summaries <b>10× faster than manual workflows</b>, empowering coaches and content creators with player- and match-level insights.</li>
+      <li>Designed virtual intelligent coaching agents using reinforcement learning: trained models to command bowling machines targeting batsmen weaknesses, and tracked ball trajectories to give bowlers personalised feedback on length and speed.</li>
+      <li>Generated visual trajectory profiles simulating statistically likely ball paths for LBW (leg-before-wicket) analysis.</li>
+    </ul>
+  </article>
 
-        const observer = new IntersectionObserver(function(entries) {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.style.opacity = '1';
-                    entry.target.style.transform = 'translateY(0)';
-                }
-            });
-        }, observerOptions);
+  <article class="role">
+    <header class="role-head">
+      <h3 class="role-title">Full-Stack Data Scientist</h3>
+      <div class="role-date">2021 — 2023</div>
+    </header>
+    <p class="role-meta"><span class="company">Visibility Bots</span><span class="sep">·</span>Faisalabad, Pakistan</p>
+    <ul class="bullets">
+      <li>Developed an end-to-end AI HR platform with intelligent resume screening, job-description analysis, and an organisational chatbot using Llama&nbsp;3.</li>
+      <li>Built a computer-vision security system using YOLOv8, DINOv2, and ViT for object detection, person recognition, fall detection, live attendance monitoring, and general object detection.</li>
+      <li>Implemented LLM-powered chatbot and voice-bot capabilities boosting customer-support engagement; designed a conversational tour-guide chatbot integrating real-time data via APIs.</li>
+      <li>Engineered a motion-capture application digitising movement in 3D space for analytics; automated call-centre operations via an intelligent call-bot.</li>
+    </ul>
+  </article>
+</section>
 
-        // Observe all sections for animation
-        document.addEventListener('DOMContentLoaded', function() {
-            const sections = document.querySelectorAll('.experience-item, .project, .education-item, .skill-category');
-            sections.forEach(section => {
-                section.style.opacity = '0';
-                section.style.transform = 'translateY(20px)';
-                section.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
-                observer.observe(section);
-            });
-        });
-    </script>
+<section class="projects">
+  <h2>Selected Projects</h2>
+
+  <article class="project">
+    <span class="project-name">Iron Fleet — Multi-Agent Legal AI Platform</span><span class="project-stack">LangGraph · PostgreSQL+pgvector · Neo4j · Cognee MCP · FastAPI · React</span>
+    <p>14 specialised agents with PostgreSQL checkpointing, hybrid memory, red/blue adversarial simulation, and a novel Agent Skills loading pattern delivering ~97% token reduction; 2,500+ tests, strict per-case cost ceiling, multi-tenant case isolation via cryptographic hashing.</p>
+  </article>
+
+  <article class="project">
+    <span class="project-name">Real-Time Conversational AI Platform</span><span class="project-stack">MiniCPM-o · Silero VAD · WebRTC · ChromaDB · FastAPI · asyncio</span>
+    <p>Speech-native LLM platform: sub-300&nbsp;ms turn-around latency, low-latency barge-in detection, business-context RAG injection, concurrent multi-call execution; fully open-source alternative to proprietary real-time speech APIs.</p>
+  </article>
+
+  <article class="project">
+    <span class="project-name">Autonomous Voice-Cloning Agent</span><span class="project-stack">Whisper · autoregressive TTS · diffusion vocoder · FastAPI · distributed training</span>
+    <p>Customer-care telephony system handling calls without human intervention; 30% TTS speedup, 40% API speedup; speaker-conditional vocoder with distributed training pipeline.</p>
+  </article>
+
+  <article class="project">
+    <span class="project-name">Generative Ad-Creative Engine</span><span class="project-stack">SDXL · Flux · LoRA · Kohya · FastAPI · ComfyUI workflows</span>
+    <p>Production marketing-asset generation pipeline with custom-trained LoRAs; integrated dataset-curation tooling (YOLO-cropping, perceptual deduplication, face-aware resizing) reducing dataset prep time materially.</p>
+  </article>
+
+  <article class="project">
+    <span class="project-name">Multimodal Extraction &amp; Hybrid RAG System</span><span class="project-stack">MiniCPM-llama3 4-bit · PyMuPDF · Cognee · pgvector · Neo4j · BM25</span>
+    <p>B2B web-scraping extraction at 90% multimodal accuracy on heterogeneous PDFs; hybrid retrieval over a 5,000+ document legal corpus combining vector, graph, and BM25 with confidence-scored entity extraction.</p>
+  </article>
+
+  <article class="project">
+    <span class="project-name">Meta-Agent Epistemic Memory Prototype</span><span class="project-stack">Kuzu · Graphiti · Claude · Gemini · Ollama · asyncio</span>
+    <p>Research-grade prototype: temporal-knowledge-graph <i>Justified Variance</i> pattern preventing agent failure loops; 63% pass-rate on a 30-scenario synthetic benchmark; adversarial false-positive reduction from 42% → 17%.</p>
+  </article>
+</section>
+
+<section class="education">
+  <h2>Education</h2>
+  <div class="edu-item">
+    <div><span class="edu-degree">Bachelor of Software Engineering</span><span class="edu-institution">Riphah International University, Faisalabad · CGPA 3.69 / 4.00</span></div>
+    <div class="edu-date">2018 — 2022</div>
+  </div>
+  <div class="edu-item">
+    <div><span class="edu-degree">Machine Learning &amp; Deep Learning</span><span class="edu-institution">NAVTTEC, Government of Pakistan</span></div>
+    <div class="edu-date">2022 — 2023</div>
+  </div>
+  <div class="edu-item">
+    <div><span class="edu-degree">Cloud Computing — Docker &amp; Kubernetes</span><span class="edu-institution">PIAIC, Faisalabad</span></div>
+    <div class="edu-date">2019 — 2021</div>
+  </div>
+</section>
+
+<section class="achievements">
+  <h2>Achievements</h2>
+  <ul class="metrics">
+    <li>~97% LLM-token reduction via Agent Skills progressive loading (Iron Fleet)</li>
+    <li>2,500+ passing tests in production legal AI platform</li>
+    <li>90% accuracy on multimodal extraction across heterogeneous documents</li>
+    <li>Sub-300&nbsp;ms latency speech-native conversational AI with low-latency barge-in</li>
+    <li>30% reduction in TTS audio generation; 40% reduction in API response latency</li>
+    <li>25% improvement in model-training data-generation efficiency</li>
+    <li>15% improvement in cricket ball-tracking accuracy on PCB ViCriC project</li>
+    <li>10× faster automated cricket-highlight generation versus manual workflows</li>
+    <li>5+ industrial computer-vision systems delivered to a single international client with continued repeat-business pipeline</li>
+    <li>Adversarial false-positive reduction from 42% → 17% in research prototype</li>
+  </ul>
+</section>
+
+<p class="closer">— End of Curriculum Vitae —</p>
+
+</main>
+
+<script>
+(function () {
+  const KEY = 'bb-cv-theme';
+  const root = document.documentElement;
+  const stored = localStorage.getItem(KEY);
+  if (stored === 'dark') root.setAttribute('data-theme', 'dark');
+
+  const btn = document.getElementById('themeBtn');
+  if (btn) {
+    btn.addEventListener('click', function () {
+      const cur = root.getAttribute('data-theme');
+      const next = cur === 'dark' ? null : 'dark';
+      if (next) root.setAttribute('data-theme', next);
+      else root.removeAttribute('data-theme');
+      localStorage.setItem(KEY, next || 'light');
+    });
+  }
+})();
+</script>
+
 </body>
 </html>
